@@ -74,3 +74,12 @@ wraps up every finished session. It files notes directly and leaves proposals in
 tracker is created without the user's answer. To find recent work of other sessions, run
 `node docs/scripts/recent-sessions.mjs --hours 8 -k <keyword>`.
 <!-- brain-starter:end wrapup-queue -->
+
+## Stack migration: next time you touch this repo
+
+Do these steps with your next change here. Each step is small and can go into its own PR.
+
+1. Lint with oxlint (type-aware rules need TypeScript sources; the scripts here are `.mjs`).
+2. Format with oxfmt.
+3. Move pnpm from 10.32.1 to 12 (`packageManager` in package.json; CI follows it).
+4. When the repository gets JavaScript or TypeScript sources with a package.json script, add knip and dependency-cruiser as warn-only checks.

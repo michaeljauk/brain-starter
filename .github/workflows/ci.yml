@@ -1,0 +1,22 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  ci:
+    # Vaults made from this template do not run the shared checks.
+    if: github.repository == 'michaeljauk/brain-starter'
+    uses: ./.github/workflows/node-ci.yml
+    with:
+      checks: ''
+      warn-checks: ''
