@@ -16,7 +16,7 @@ jobs:
   ci:
     # Vaults made from this template do not run the shared checks.
     if: github.repository == 'michaeljauk/brain-starter'
-    uses: michaeljauk/ci-baseline/.github/workflows/node-ci.yml@62559b627f54800d5e5addc9323b5033eefa253b # main
+    uses: michaeljauk/ci-baseline/.github/workflows/node-ci.yml@557468cf03e59fbcba0b97cb58ad42a4764e2a5f # main
     with:
       checks: ''
       warn-checks: ''
